@@ -13,7 +13,10 @@
 }
 
 .backLink:hover {
-	color: var(--color-accent);
+	color: var(--hover-text);
+	text-decoration: var(--hover-marker);
+	text-underline-offset: var(--hover-marker-offset);
+	text-decoration-skip-ink: none;
 }
 
 .backLink svg {
@@ -231,15 +234,17 @@
 }
 
 .links a {
-	color: var(--color-accent);
-	text-decoration: underline;
-	text-underline-offset: 3px;
-	text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+	color: var(--color-accent-text);
+	text-decoration: underline 2px var(--color-accent);
+	text-underline-offset: 4px;
 	word-break: break-all;
 }
 
 .links a:hover {
-	text-decoration-color: currentColor;
+	color: var(--hover-text);
+	text-decoration: var(--hover-marker);
+	text-underline-offset: var(--hover-marker-offset);
+	text-decoration-skip-ink: none;
 }
 
 .pager {
@@ -259,8 +264,10 @@
 }
 
 .pagerLink:hover .pagerTitle {
-	color: var(--color-accent);
-	text-decoration-color: currentColor;
+	color: var(--hover-text);
+	text-decoration: var(--hover-marker);
+	text-underline-offset: var(--hover-marker-offset);
+	text-decoration-skip-ink: none;
 }
 
 .pagerNext {
@@ -278,11 +285,7 @@
 	font-size: 17px;
 	font-weight: 700;
 	line-height: 1.5;
-	text-decoration: underline;
-	text-decoration-color: transparent;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 6px;
-	transition: color var(--duration-normal) var(--ease), text-decoration-color var(--duration-normal) var(--ease);
+	transition: color var(--duration-normal) var(--ease);
 }
 
 @media (min-width: 640px) {

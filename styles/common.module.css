@@ -33,16 +33,16 @@
 	margin-top: 4px;
 	font-size: 15px;
 	font-weight: 700;
-	color: var(--color-accent);
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
+	color: var(--color-accent-text);
+	text-decoration: underline 2px var(--color-accent);
 	text-underline-offset: 5px;
-	transition: color var(--duration-fast) var(--ease), text-underline-offset var(--duration-fast) var(--ease);
 }
 
 .railLink:hover {
-	color: var(--color-accent-hover);
-	text-underline-offset: 7px;
+	color: var(--hover-text);
+	text-decoration: var(--hover-marker);
+	text-underline-offset: var(--hover-marker-offset);
+	text-decoration-skip-ink: none;
 }
 
 .rail:first-of-type {

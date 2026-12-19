@@ -8,12 +8,19 @@
 	--color-text-muted: #696e79;
 	--color-border: #d9dcd3;
 	--color-border-strong: #b9bdb3;
-	--color-accent: #2340c8;
-	--color-accent-hover: #1a32a3;
-	--color-accent-soft: rgb(35 64 200 / 0.08);
+	--color-accent: #ffcc4e;
+	--color-accent-hover: #f5b82e;
+	--color-accent-soft: rgb(255 204 78 / 0.4);
 	--color-chestnut: #8a4a26;
 	--color-header: rgb(244 245 241 / 0.82);
-	--color-on-accent: #ffffff;
+	--color-on-accent: #16181d;
+	/* 黄色は明るい背景の上では文字として読めない。文字は黒のままにし、黄色は塗りとマーカーにだけ使う */
+	--color-accent-text: var(--color-text);
+	--color-focus: var(--color-text);
+	/* カーソルを当てた文字には、蛍光ペンのような黄色い帯を文字の下半分に引く */
+	--hover-text: currentColor;
+	--hover-marker: underline var(--color-accent) 0.42em;
+	--hover-marker-offset: -0.26em;
 
 	--font-display: "Bricolage Grotesque", "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 	/* 各ページ冒頭の英字見出し専用。横に広い幾何学的な書体で存在感を出す */
@@ -62,12 +69,17 @@
 		--color-text-muted: #8a909b;
 		--color-border: #2b2f38;
 		--color-border-strong: #41464f;
-		--color-accent: #8fa2ff;
-		--color-accent-hover: #b0beff;
-		--color-accent-soft: rgb(143 162 255 / 0.12);
+		--color-accent: #ffcc4e;
+		--color-accent-hover: #ffd97a;
+		--color-accent-soft: rgb(255 204 78 / 0.2);
 		--color-chestnut: #d49a6a;
 		--color-header: rgb(18 20 25 / 0.8);
 		--color-on-accent: #121419;
+		/* 暗い背景なら黄色の文字も読めるので、マーカーではなく文字の色を黄色にする */
+		--color-accent-text: var(--color-accent);
+		--color-focus: var(--color-accent);
+		--hover-text: var(--color-accent);
+		--hover-marker: none;
 
 		--shadow-sm: 0 1px 0 rgb(0 0 0 / 0.3);
 		--shadow-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 28px -12px rgb(0 0 0 / 0.6);
@@ -134,7 +146,7 @@ button {
 }
 
 :focus-visible {
-	outline: 2px solid var(--color-accent);
+	outline: 2px solid var(--color-focus);
 	outline-offset: 3px;
 	border-radius: 2px;
 }
