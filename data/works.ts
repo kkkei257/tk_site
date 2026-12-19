@@ -1,5 +1,8 @@
 import type { StaticImageData } from 'next/image'
 
+import { PAPER_URL } from './site'
+
+import kuchikomiSummary1 from '../public/work/kuchikomi_summary_1.webp'
 import kuchikomiShare1 from '../public/work/kuchikomi_share_1.webp'
 import taskhubOutput1 from '../public/work/taskhub_output_1.webp'
 import comparison1 from '../public/work/comparison_1.webp'
@@ -22,14 +25,14 @@ export type WorkLink = {
 /**
  * 開発実績 1 件分のデータ。
  *
- * 必須なのは slug / period / title / thumbnail のみで、それ以外は任意項目。
+ * 必須なのは slug / period / title / thumbnail のみで、それ以外は任意項目（period は空文字にすると期間を表示しない）。
  * 空文字・空配列・未定義の項目は詳細ページに表示されない。
  * 文字列の項目は改行（\n）をそのまま改行として表示する。
  */
 export type Work = {
 	/** URL に使う識別子（/work/{slug}）。英小文字とハイフンで、他と重複しないようにする */
 	slug: string
-	/** 時期（例: '2025/12'、'2024/04 - 2025/03'） */
+	/** 時期（例: '2025/12'、'2024/04 - 2025/03'）。空文字にすると期間を表示せず、トップの年表にも載せない */
 	period: string
 	title: string
 	/** 会社・サービス名、または '個人開発'（一覧カードと詳細ページにラベルとして表示される） */
@@ -60,6 +63,28 @@ export type Work = {
 }
 
 export const works: Work[] = [
+	{
+		slug: 'kuchikomi-summary',
+		period: '2026/08',
+		title: 'クチコミ要約',
+		organization: 'OpenWork',
+		thumbnail: kuchikomiSummary1,
+		summary: '',
+		role: '機能開発リーダー',
+		team: '',
+		techStack: [],
+		background: '',
+		details: [
+			'企業に投稿されたクチコミを元に要約を作成・表示する機能を開発しました。',
+			'LLMを用いて要約を作成するAI関連の実装を担当しました。',
+		],
+		highlights: [],
+		results: [
+			'実装から品質管理までAIを活用して開発を進めました。',
+			'AIを用いた機能開発の知見が少ない状態だったので、LLMを用いて回答を生成するにあたりどのように品質を担保するかなど、従来の開発にはなかった難しさを実感しました。',
+		],
+		links: [],
+	},
 	{
 		slug: 'kuchikomi-share',
 		period: '2025/12',
@@ -165,12 +190,31 @@ export const works: Work[] = [
 		summary: '',
 		role: '',
 		team: '',
-		techStack: ['JavaScript', 'Firebase'],
-		background: '',
-		details: [],
-		highlights: [],
-		results: [],
-		links: [],
+		techStack: ['JavaScript', 'Firebase', 'LogRocket'],
+		background:
+			'修士論文を執筆するにあたり、SNS利用時のユーザーの行動ログを収集・分析する必要がありました。しかし、行動ログを収集できるSNSプラットフォームがなかったため、Twitter（現X）と同じような操作感のSNSプラットフォームを自作しました。',
+		details: [
+			'Twitterを模したSNSプラットフォームを作成し、研究室のメンバーに利用してもらいました。',
+			'情報精査行動を見るため、しばらく利用してもらった後、数日後に実験用に用意した投稿およびリプライをタイムラインに流しました。',
+			'メンバーを2グループに分け、グループごとの行動ログを比較分析することで、SNSにおける情報精査行動と情報リテラシーとの関係について分析しました。',
+		],
+		highlights: [
+			'Firebaseを用いて、ユーザー登録・ログインができるようにしました。',
+			'実際に投稿でき、研究室のメンバー同士で投稿を閲覧したり、相手の投稿に返信したりできるようにしました。',
+			'投稿はリアルタイムで更新されるようにし、リツイートやいいねなどのリアクションも行えるようにしました。',
+			'実験のため、メンバーを2グループに分け、グループごとに表示する投稿を変えられるようにしました。',
+			'行動履歴をログだけでなく動画形式でも見られるよう、セッションリプレイサービス（LogRocket）を導入しました。',
+		],
+		results: [
+			'いいねなどの投稿の状態管理やユーザー認証など、実現したい機能をどのように実装すれば実現できるかを一から設計する力を養うことができました。',
+			'ログをもとにユーザーの行動傾向を分析する力も身につけることができました。',
+		],
+		links: [
+			{
+				label: '修士論文「SNS利用時における情報の精査・評価行動と思考特性との関連性の分析」（電気通信大学学術機関リポジトリ）',
+				url: PAPER_URL,
+			},
+		],
 	},
 	{
 		slug: 'image-calendar',
