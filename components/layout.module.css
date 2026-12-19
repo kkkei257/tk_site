@@ -122,10 +122,12 @@
 
 .navLinkActive,
 .navLinkActive:hover {
-	color: var(--color-accent);
+	color: var(--color-accent-text);
 }
 
 .navLinkActive::after {
+	height: 3px;
+	background: var(--color-accent);
 	transform: scaleX(1);
 }
 
@@ -250,7 +252,7 @@
 	opacity: 0;
 	visibility: hidden;
 	transform: translateY(8px);
-	transition: opacity var(--duration-normal) var(--ease), transform var(--duration-normal) var(--ease), visibility var(--duration-normal);
+	transition: opacity var(--duration-normal) var(--ease), transform var(--duration-normal) var(--ease), visibility var(--duration-normal), background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
 }
 
 .scrollTopVisible {
@@ -260,7 +262,9 @@
 }
 
 .scrollTop:hover {
-	color: var(--color-accent);
+	color: var(--color-on-accent);
+	background: var(--color-accent);
+	border-color: var(--color-accent);
 }
 
 .scrollTop svg {

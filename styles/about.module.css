@@ -131,7 +131,7 @@
 
 .link:hover .linkLabel,
 .link:hover .linkArrow {
-	color: var(--color-accent);
+	color: var(--color-accent-text);
 }
 
 .link:hover .linkArrow {

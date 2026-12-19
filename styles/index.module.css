@@ -158,14 +158,16 @@
 	width: fit-content;
 	font-size: 14px;
 	font-weight: 600;
-	color: var(--color-accent);
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
+	color: var(--color-accent-text);
+	text-decoration: underline 2px var(--color-accent);
 	text-underline-offset: 4px;
 }
 
 .inlineLink:hover {
-	color: var(--color-accent-hover);
+	color: var(--hover-text);
+	text-decoration: var(--hover-marker);
+	text-underline-offset: var(--hover-marker-offset);
+	text-decoration-skip-ink: none;
 }
 
 .inlineLink svg {
@@ -245,16 +247,14 @@
 	margin-top: 6px;
 	font-size: 21px;
 	line-height: 1.45;
-	text-decoration: underline;
-	text-decoration-color: transparent;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 6px;
-	transition: text-decoration-color var(--duration-normal) var(--ease), color var(--duration-normal) var(--ease);
+	transition: color var(--duration-normal) var(--ease);
 }
 
 .work:hover .workTitle {
-	color: var(--color-accent);
-	text-decoration-color: currentColor;
+	color: var(--hover-text);
+	text-decoration: var(--hover-marker);
+	text-underline-offset: var(--hover-marker-offset);
+	text-decoration-skip-ink: none;
 }
 
 .workSummary {

@@ -45,16 +45,14 @@
 	margin-top: 4px;
 	font-size: 18px;
 	line-height: 1.5;
-	text-decoration: underline;
-	text-decoration-color: transparent;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 6px;
-	transition: text-decoration-color var(--duration-normal) var(--ease), color var(--duration-normal) var(--ease);
+	transition: color var(--duration-normal) var(--ease);
 }
 
 .card:hover .title {
-	color: var(--color-accent);
-	text-decoration-color: currentColor;
+	color: var(--hover-text);
+	text-decoration: var(--hover-marker);
+	text-underline-offset: var(--hover-marker-offset);
+	text-decoration-skip-ink: none;
 }
 
 .summary {
