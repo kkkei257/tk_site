@@ -1,12 +1,20 @@
-import Image from 'next/image'
+import ArticleList from '../../components/article_list'
 import Layout from '../../components/layout'
 import PageHeader from '../../components/page_header'
 import Seo from '../../components/seo'
 import WorkCard from '../../components/work_card'
-import { articles } from '../../data/articles'
 import { works } from '../../data/works'
 import common from '../../styles/common.module.css'
 import styles from '../../styles/work.module.css'
+
+// 実績を年ごとにまとめる（data/works.ts は新しい順に並んでいる前提）。期間のない実績は year が空になり、年の見出しを出さない
+const worksByYear = works.reduce<{ year: string; items: typeof works }[]>((groups, work) => {
+	const year = work.period.slice(0, 4)
+	const last = groups[groups.length - 1]
+	if (last?.year === year) last.items.push(work)
+	else groups.push({ year, items: [work] })
+	return groups
+}, [])
 
 export default function WorkList() {
 	return (
@@ -17,55 +25,38 @@ export default function WorkList() {
 				path='/work'
 			/>
 			<Layout selected='work'>
-				<PageHeader eyebrow='開発実績・ブログ記事' title='WORK' description='これまでに携わった開発実績と、執筆したブログ記事をまとめています。' />
+				<PageHeader title='Work' subtitle='開発実績・記事' description='これまでに携わった開発と、執筆した記事をまとめています。' />
 
-				<section className={common.section}>
-					<div className={common.sectionHeader}>
-						<h2 className={common.sectionTitle}>
-							<small>Projects</small>
-							開発実績
-						</h2>
+				<section className={common.rail} aria-labelledby='projects-title'>
+					<div className={common.railHead}>
+						<h2 id='projects-title' className={common.railTitle}>開発実績</h2>
+						<p className={common.railText}>
+							業務での機能開発と、学生時代の個人開発です（{works.length}件）。各実績の担当範囲や工夫した点は詳細ページにまとめています。
+						</p>
 					</div>
-					<ul className={common.grid}>
-						{works.map((work, i) => (
-							<li key={work.slug}>
-								<WorkCard work={work} priority={i < 3} />
-							</li>
+
+					<div className={styles.years}>
+						{worksByYear.map((group, groupIndex) => (
+							<section key={group.year || 'undated'} className={styles.year} aria-label={group.year ? `${group.year}年` : undefined}>
+								{group.year && <p className={styles.yearLabel} aria-hidden='true'>{group.year}</p>}
+								<ul className={styles.grid}>
+									{group.items.map((work, i) => (
+										<li key={work.slug}>
+											<WorkCard work={work} priority={groupIndex === 0 && i < 2} />
+										</li>
+									))}
+								</ul>
+							</section>
 						))}
-					</ul>
+					</div>
 				</section>
 
-				<section className={common.section}>
-					<div className={common.sectionHeader}>
-						<h2 className={common.sectionTitle}>
-							<small>Blog Articles</small>
-							ブログ記事
-						</h2>
+				<section className={common.rail} aria-labelledby='articles-title'>
+					<div className={common.railHead}>
+						<h2 id='articles-title' className={common.railTitle}>執筆した記事</h2>
+						<p className={common.railText}>会社の技術ブログと Qiita に書いた記事です。</p>
 					</div>
-					<ul className={styles.articles}>
-						{articles.map((article) => (
-							<li key={article.url}>
-								<a href={article.url} target='_blank' rel='noopener noreferrer' className={styles.article}>
-									<div className={styles.articleThumbnail}>
-										<Image
-											src={article.thumbnail}
-											alt=''
-											fill
-											sizes='(min-width: 640px) 200px, 120px'
-											style={{ objectFit: 'cover' }}
-										/>
-									</div>
-									<div className={styles.articleBody}>
-										<p className={styles.articleHost}>{new URL(article.url).hostname}</p>
-										<p className={styles.articleTitle}>{article.title}</p>
-									</div>
-									<svg className={styles.articleArrow} viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
-										<path d='M7 17L17 7M7 7h10v10' />
-									</svg>
-								</a>
-							</li>
-						))}
-					</ul>
+					<ArticleList />
 				</section>
 			</Layout>
 		</>

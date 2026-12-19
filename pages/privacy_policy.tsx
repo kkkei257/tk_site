@@ -12,7 +12,7 @@ export default function PrivacyPolicy() {
 				path='/privacy_policy'
 			/>
 			<Layout>
-				<PageHeader eyebrow='プライバシーポリシー' title='PRIVACY POLICY' />
+				<PageHeader title='Privacy policy' subtitle='プライバシーポリシー' />
 				<article className={styles.article}>
 					<section className={styles.section}>
 						<h2>個人情報の利用目的</h2>

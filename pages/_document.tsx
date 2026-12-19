@@ -9,7 +9,7 @@ const Document = () => {
 				<link rel='preconnect' href='https://fonts.gstatic.com' crossOrigin='anonymous' />
 				<link
 					rel='stylesheet'
-					href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap'
+					href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Unbounded:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap'
 				/>
 			</Head>
 			<body>

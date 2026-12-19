@@ -27,7 +27,7 @@ export default function Event() {
 				path='/event'
 			/>
 			<Layout selected='event'>
-				<PageHeader eyebrow='イベント・旅行' title='EVENT' description='参加したイベントや旅行先の写真をまとめています。' />
+				<PageHeader title='Event' subtitle='イベント・旅行' description='参加したイベントや旅行先の写真をまとめています。写真を押すと拡大して表示します。' />
 
 				<ul className={styles.grid}>
 					{events.map((event, i) => (
@@ -37,11 +37,9 @@ export default function Event() {
 									<Image
 										src={event.image}
 										alt={event.alt}
-										fill
-										sizes='(min-width: 1120px) 352px, (min-width: 640px) 50vw, 100vw'
+										sizes='(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw'
 										placeholder='blur'
 										priority={i < PRIORITY_COUNT}
-										style={{ objectFit: 'cover' }}
 									/>
 								</span>
 								<span className={styles.caption}>

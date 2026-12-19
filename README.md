@@ -4,7 +4,7 @@ Next.jsを用いてプロフィールサイトを作成しました。デザイ�
 <br>
 https://tk-profile.netlify.app/
 <br><br>
-2025.12.20 README更新
+2026.10.07 README更新
 
 ## コンテンツの更新方法
 

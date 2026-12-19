@@ -1,5 +1,6 @@
 import Image, { StaticImageData } from 'next/image'
 import React, { useCallback, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import styles from './lightbox.module.css'
 
 export type LightboxItem = {
@@ -75,7 +76,9 @@ const Lightbox = ({ items, index, onClose, onChange }: Props) => {
 		if (deltaX < -SWIPE_THRESHOLD) showNext()
 	}
 
-	return (
+	// body 直下に描画する。祖先にアニメーション中の transform があると
+	// position: fixed が画面ではなくその要素を基準に配置され、画像が画面外に出てしまうため
+	return createPortal(
 		<div
 			className={styles.overlay}
 			role='dialog'
@@ -138,7 +141,8 @@ const Lightbox = ({ items, index, onClose, onChange }: Props) => {
 					<Image key={item.src.src} src={item.src} alt='' sizes='100vw' quality={85} loading='eager' />
 				))}
 			</div>
-		</div>
+		</div>,
+		document.body,
 	)
 }
 

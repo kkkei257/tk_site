@@ -2,15 +2,19 @@ import React from 'react'
 import styles from './page_header.module.css'
 
 type Props = {
-	eyebrow?: string
+	/** ページ名（英語）。大きく表示する */
 	title: string
+	/** ページ名（日本語） */
+	subtitle: string
 	description?: React.ReactNode
 }
 
-const PageHeader = ({ eyebrow, title, description }: Props) => (
+const PageHeader = ({ title, subtitle, description }: Props) => (
 	<header className={styles.pageHeader}>
-		{eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-		<h1 className={styles.title}>{title}</h1>
+		<h1 className={styles.title}>
+			<span className={styles.titleEn} lang='en'><span>{title}</span></span>
+			<span className={styles.titleJa}>{subtitle}</span>
+		</h1>
 		{description && <p className={styles.description}>{description}</p>}
 	</header>
 )

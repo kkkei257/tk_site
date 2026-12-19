@@ -1,0 +1,381 @@
+/*
+ * トップページの年表。読み込み時に
+ *   1. 軸が左から伸びる → 2. 年の目盛りが順に現れる → 3. 実績の点が古い順に立ち上がる
+ *   → 4. 最新の実績の吹き出しが開く
+ * という一続きの動きで「いつ・何を作ってきたか」を見せる。
+ */
+.timeline {
+	--lane-step: 26px;
+	--stem-base: 22px;
+	--dot-size: 12px;
+	--t-axis: 350ms;
+	--t-years: 650ms;
+	--t-points: 950ms;
+	--t-step: 110ms;
+	margin: 0;
+}
+
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 20px;
+	font-size: 13px;
+	color: var(--color-text-muted);
+	animation: fade 600ms var(--ease) var(--t-years) both;
+}
+
+.legendItem {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.legendMark {
+	width: 10px;
+	height: 10px;
+	border-radius: var(--radius-full);
+}
+
+.chart {
+	position: relative;
+	margin-top: 8px;
+}
+
+.plot {
+	position: relative;
+	height: 168px;
+}
+
+.point {
+	position: absolute;
+	bottom: 0;
+	left: var(--x);
+	width: 28px;
+	height: calc(var(--stem-base) + var(--lane) * var(--lane-step) + var(--dot-size) + 8px);
+	margin-left: -14px;
+	display: flex;
+	flex-direction: column-reverse;
+	align-items: center;
+	z-index: 1;
+}
+
+.point:hover,
+.point:focus-visible {
+	z-index: 3;
+	outline: none;
+}
+
+.stem {
+	width: 1px;
+	height: calc(var(--stem-base) + var(--lane) * var(--lane-step));
+	background: var(--color-border-strong);
+	transform-origin: bottom;
+	animation: grow 500ms var(--ease) calc(var(--t-points) + var(--order) * var(--t-step)) both;
+}
+
+.dot {
+	width: var(--dot-size);
+	height: var(--dot-size);
+	border-radius: var(--radius-full);
+	transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
+	animation: pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--t-points) + 200ms + var(--order) * var(--t-step)) both;
+}
+
+.company .dot,
+.legendMark.company {
+	background: var(--color-accent);
+}
+
+.personal .dot,
+.legendMark.personal {
+	background: var(--color-bg);
+	box-shadow: inset 0 0 0 2.5px var(--color-chestnut);
+}
+
+.point:hover .dot,
+.point:focus-visible .dot {
+	transform: scale(1.35);
+}
+
+.company:hover .dot,
+.company:focus-visible .dot {
+	box-shadow: 0 0 0 5px var(--color-accent-soft);
+}
+
+.point:focus-visible .dot {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 4px;
+}
+
+.tooltip {
+	position: absolute;
+	/* どのレーンの点でも、一番上のレーンより上に出して他の点を隠さない */
+	bottom: calc(100% + 8px + (2 - var(--lane)) * var(--lane-step));
+	left: 50%;
+	display: flex;
+	flex-direction: column;
+	width: max-content;
+	max-width: 220px;
+	padding: 8px 12px;
+	font-size: 13px;
+	line-height: 1.5;
+	text-align: left;
+	color: var(--color-text);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-md);
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(-50%, 4px);
+	transition: opacity var(--duration-fast) var(--ease), transform var(--duration-normal) var(--ease);
+}
+
+/* 吹き出しから点までをつなぐ線 */
+.tooltip::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	width: 1px;
+	height: calc(8px + (2 - var(--lane)) * var(--lane-step));
+	background: var(--color-border-strong);
+}
+
+.alignStart .tooltip::after {
+	left: 17px;
+}
+
+.alignEnd .tooltip::after {
+	left: auto;
+	right: 17px;
+}
+
+.alignStart .tooltip {
+	left: -4px;
+	transform: translate(0, 4px);
+}
+
+.alignEnd .tooltip {
+	left: auto;
+	right: -4px;
+	transform: translate(0, 4px);
+}
+
+.tooltipPeriod {
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-text-muted);
+}
+
+.tooltipTitle {
+	font-weight: 700;
+}
+
+.point:hover .tooltip,
+.point:focus-visible .tooltip {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+
+.alignStart:hover .tooltip,
+.alignStart:focus-visible .tooltip,
+.alignEnd:hover .tooltip,
+.alignEnd:focus-visible .tooltip {
+	transform: translate(0, 0);
+}
+
+/* 最新の実績は、最初から吹き出しを開いておく（他の点に触れている間は閉じる） */
+.latest .tooltip {
+	animation: tooltipIn 500ms var(--ease) calc(var(--t-points) + 400ms + var(--order) * var(--t-step)) both;
+}
+
+.latest.alignEnd .tooltip,
+.latest.alignStart .tooltip {
+	transform: none;
+}
+
+/* !important はアニメーションの値より優先される */
+.plot:hover .latest:not(:hover) .tooltip,
+.plot:focus-within .latest:not(:focus-visible) .tooltip {
+	opacity: 0 !important;
+}
+
+.axis {
+	position: relative;
+	height: 44px;
+}
+
+.axisLine {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: var(--color-text);
+	transform-origin: left;
+	animation: draw 900ms var(--ease-in-out) var(--t-axis) both;
+}
+
+/* 軸の右端は矢印にして「今も続いている」ことを示す */
+.axisLine::after {
+	content: '';
+	position: absolute;
+	right: -1px;
+	top: -4px;
+	border-left: 8px solid var(--color-text);
+	border-top: 5px solid transparent;
+	border-bottom: 5px solid transparent;
+}
+
+.walker {
+	position: absolute;
+	top: -34px;
+	left: calc(100% - 42px);
+	width: 30px;
+	height: 30px;
+	overflow: hidden;
+	background: #fdf6e9;
+	border-radius: var(--radius-full);
+	box-shadow: 0 0 0 1px var(--color-border);
+	animation: walk 900ms var(--ease-in-out) var(--t-axis) both;
+}
+
+.walker img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	/* 元の画像は左向きなので、進行方向（右）に向ける */
+	transform: scaleX(-1);
+}
+
+.year {
+	position: absolute;
+	top: 10px;
+	left: var(--x);
+	padding-left: 6px;
+	font-family: var(--font-display);
+	font-size: 13px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-text-secondary);
+	animation: fade 500ms var(--ease) calc(var(--t-years) + var(--order) * 60ms) both;
+}
+
+.year::before {
+	content: '';
+	position: absolute;
+	top: -10px;
+	left: 0;
+	width: 1px;
+	height: 8px;
+	background: var(--color-text);
+}
+
+.milestone {
+	position: absolute;
+	top: -18px;
+	left: var(--x);
+	animation: fade 500ms var(--ease) calc(var(--t-points) - 100ms) both;
+}
+
+.milestone::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -1px;
+	width: 2px;
+	height: 18px;
+	background: var(--color-chestnut);
+}
+
+.milestoneLabel,
+.milestoneShortLabel {
+	position: absolute;
+	top: -2px;
+	left: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+	color: var(--color-chestnut);
+}
+
+/* 狭い画面では 1 年おきに年の表記を省く（目盛りは残す） */
+@media (max-width: 559px) {
+	.timeline {
+		--lane-step: 22px;
+		--stem-base: 18px;
+	}
+
+	.plot {
+		height: 150px;
+	}
+
+	.year {
+		font-size: 12px;
+		padding-left: 4px;
+	}
+
+	.yearMinor {
+		color: transparent;
+	}
+
+	.milestoneLabel {
+		display: none;
+	}
+
+	.walker {
+		top: -28px;
+		left: calc(100% - 28px);
+		width: 24px;
+		height: 24px;
+	}
+
+	.tooltip {
+		max-width: 180px;
+	}
+}
+
+@keyframes draw {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
+}
+
+.milestoneShortLabel {
+	display: none;
+}
+
+@media (max-width: 559px) {
+	.milestoneShortLabel {
+		display: block;
+	}
+}
+
+@keyframes walk {
+	0% { left: 0; transform: translateY(0); }
+	20% { transform: translateY(-3px); }
+	40% { transform: translateY(0); }
+	60% { transform: translateY(-3px); }
+	80% { transform: translateY(0); }
+	100% { transform: translateY(0); }
+}
+
+@keyframes grow {
+	from { transform: scaleY(0); }
+	to { transform: scaleY(1); }
+}
+
+@keyframes pop {
+	from { opacity: 0; transform: scale(0); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes tooltipIn {
+	from { opacity: 0; translate: 0 6px; }
+	to { opacity: 1; translate: 0 0; }
+}

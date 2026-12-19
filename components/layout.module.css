@@ -1,12 +1,36 @@
+.skipLink {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	z-index: 100;
+	padding: 8px 14px;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--color-on-accent);
+	background: var(--color-accent);
+	border-radius: var(--radius-sm);
+	transform: translateY(-160%);
+	transition: transform var(--duration-fast) var(--ease);
+}
+
+.skipLink:focus {
+	transform: translateY(0);
+}
+
 .header {
 	position: sticky;
 	top: 0;
 	z-index: 50;
 	height: var(--header-height);
+	border-bottom: 1px solid transparent;
+	transition: background-color var(--duration-normal) var(--ease), border-color var(--duration-normal) var(--ease);
+}
+
+.headerScrolled {
 	background: var(--color-header);
-	backdrop-filter: saturate(180%) blur(16px);
-	-webkit-backdrop-filter: saturate(180%) blur(16px);
-	border-bottom: 1px solid var(--color-border);
+	backdrop-filter: saturate(160%) blur(14px);
+	-webkit-backdrop-filter: saturate(160%) blur(14px);
+	border-bottom-color: var(--color-border);
 }
 
 .headerInner {
@@ -33,8 +57,9 @@
 	height: 32px;
 	border-radius: var(--radius-full);
 	overflow: hidden;
+	background: #fdf6e9;
 	box-shadow: 0 0 0 1px var(--color-border);
-	transition: transform var(--duration-fast) var(--ease);
+	transition: transform var(--duration-normal) var(--ease);
 }
 
 .logoIcon img {
@@ -44,93 +69,172 @@
 	object-fit: cover;
 }
 
+/* ハリネズミが少し前に進む */
 .logo:hover .logoIcon {
-	transform: rotate(-8deg) scale(1.05);
+	transform: translateX(3px) rotate(-6deg);
 }
 
 .logoText {
 	display: none;
+	font-family: var(--font-display);
+	font-size: 17px;
 	font-weight: 700;
-	font-size: 15px;
 	letter-spacing: -0.02em;
 }
 
 .nav {
 	display: flex;
 	align-items: center;
-	gap: 2px;
+	gap: 4px;
 }
 
 .navLink {
-	padding: 6px 12px;
-	font-size: 13px;
+	position: relative;
+	padding: 8px 10px;
+	font-size: 15px;
 	font-weight: 600;
-	letter-spacing: 0.06em;
 	color: var(--color-text-secondary);
-	border-radius: var(--radius-full);
-	transition: color var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease);
+	transition: color var(--duration-fast) var(--ease);
+}
+
+/* 下線は左から伸びる。現在のページでは常に表示する */
+.navLink::after {
+	content: '';
+	position: absolute;
+	left: 10px;
+	right: 10px;
+	bottom: 2px;
+	height: 2px;
+	background: currentColor;
+	border-radius: 2px;
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform var(--duration-normal) var(--ease);
 }
 
 .navLink:hover {
 	color: var(--color-text);
-	background: var(--color-surface-muted);
+}
+
+.navLink:hover::after {
+	transform: scaleX(1);
 }
 
 .navLinkActive,
 .navLinkActive:hover {
 	color: var(--color-accent);
-	background: var(--color-accent-soft);
+}
+
+.navLinkActive::after {
+	transform: scaleX(1);
 }
 
 .main {
 	min-height: calc(100vh - var(--header-height));
 	max-width: var(--container-width);
 	margin: 0 auto;
-	padding: 0 var(--gutter) 96px;
+	padding: 0 var(--gutter) 120px;
+	animation: pageEnter var(--duration-slow) var(--ease) both;
 }
 
+@keyframes pageEnter {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* フッターは墨色の帯。連絡先を最後に大きく見せる */
 .footer {
-	border-top: 1px solid var(--color-border);
-	background: var(--color-surface);
+	--footer-bg: #16181d;
+	--footer-text: #eceef2;
+	--footer-muted: #9ca1ab;
+	--footer-line: #2e323b;
+	color: var(--footer-text);
+	background: var(--footer-bg);
 }
 
 .footerInner {
 	max-width: var(--container-width);
 	margin: 0 auto;
-	padding: 40px var(--gutter);
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
+	padding: 72px var(--gutter) 32px;
 }
 
-.footerLogo {
+.contact {
+	padding-bottom: 56px;
+}
+
+.contactTitle {
+	font-size: clamp(28px, 5vw, 44px);
 	font-weight: 700;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+}
+
+.contactLinks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 28px;
+	list-style: none;
+}
+
+.contactLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: 44px;
+	padding: 0 18px;
+	font-size: 15px;
+	font-weight: 600;
+	background: rgb(255 255 255 / 0.06);
+	border: 1px solid var(--footer-line);
+	border-radius: var(--radius-full);
+	transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
+}
+
+.contactLink:hover {
+	background: rgb(255 255 255 / 0.12);
+	border-color: #555b66;
+}
+
+.footerBottom {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-top: 24px;
+	border-top: 1px solid var(--footer-line);
 }
 
 .footerNav {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px 24px;
-	font-size: 13px;
-	font-weight: 500;
-	letter-spacing: 0.04em;
-	color: var(--color-text-secondary);
+	gap: 6px 24px;
+	font-size: 14px;
+	color: var(--footer-muted);
+}
+
+.footerNav a {
+	transition: color var(--duration-fast) var(--ease);
 }
 
 .footerNav a:hover {
-	color: var(--color-text);
+	color: var(--footer-text);
 }
 
 .copyright {
-	font-size: 12px;
-	color: var(--color-text-muted);
+	font-size: 13px;
+	color: var(--footer-muted);
 }
 
 .scrollTop {
 	position: fixed;
-	right: 20px;
-	bottom: 20px;
+	right: 16px;
+	bottom: 16px;
 	z-index: 40;
 	width: 44px;
 	height: 44px;
@@ -157,7 +261,6 @@
 
 .scrollTop:hover {
 	color: var(--color-accent);
-	transform: translateY(-2px);
 }
 
 .scrollTop svg {
@@ -165,7 +268,8 @@
 	height: 20px;
 }
 
-@media (min-width: 400px) {
+/* ロゴ文字とナビを並べると約 480px 必要。それより狭い端末ではナビが画面外にはみ出すので、余裕を持たせて 520px から出す */
+@media (min-width: 520px) {
 	.logoText {
 		display: inline;
 	}
@@ -173,26 +277,41 @@
 
 @media (min-width: 640px) {
 	.nav {
-		gap: 4px;
+		gap: 12px;
 	}
 
 	.navLink {
-		padding: 8px 16px;
+		padding: 8px 12px;
+	}
+
+	.navLink::after {
+		left: 12px;
+		right: 12px;
 	}
 
 	.footerInner {
-		flex-direction: row;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
+		padding-top: 96px;
 	}
 
-	.copyright {
-		width: 100%;
+	.footerBottom {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
 	}
 
 	.scrollTop {
 		right: 32px;
 		bottom: 32px;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.footer {
+		--footer-bg: #0c0e12;
+		--footer-line: #262a32;
+	}
+
+	.logoIcon {
+		background: #fdf6e9;
 	}
 }

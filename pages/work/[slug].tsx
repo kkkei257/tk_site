@@ -65,12 +65,12 @@ export default function WorkDetail({ slug }: Props) {
 						<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
 							<path d='M19 12H5M12 19l-7-7 7-7' />
 						</svg>
-						WORK 一覧
+						開発実績の一覧
 					</Link>
 
 					<header className={styles.header}>
 						<p className={styles.meta}>
-							<span>{work.period}</span>
+							{work.period && <span>{work.period}</span>}
 							{work.organization && <span className={styles.organization}>{work.organization}</span>}
 						</p>
 						<h1 className={styles.title}>{work.title}</h1>
@@ -131,10 +131,12 @@ export default function WorkDetail({ slug }: Props) {
 
 						<aside className={styles.sidebar}>
 							<dl className={styles.facts}>
-								<div>
-									<dt>期間</dt>
-									<dd>{work.period}</dd>
-								</div>
+								{work.period && (
+									<div>
+										<dt>期間・リリース</dt>
+										<dd>{work.period}</dd>
+									</div>
+								)}
 								{work.organization && (
 									<div>
 										<dt>プロジェクト</dt>
@@ -188,13 +190,13 @@ export default function WorkDetail({ slug }: Props) {
 					<nav className={styles.pager} aria-label='他の開発実績'>
 						{prevWork ? (
 							<Link href={`/work/${prevWork.slug}`} className={styles.pagerLink}>
-								<span className={styles.pagerLabel}>← 前の実績</span>
+								<span className={styles.pagerLabel}>前の実績</span>
 								<span className={styles.pagerTitle}>{prevWork.title}</span>
 							</Link>
 						) : <span />}
 						{nextWork && (
 							<Link href={`/work/${nextWork.slug}`} className={`${styles.pagerLink} ${styles.pagerNext}`}>
-								<span className={styles.pagerLabel}>次の実績 →</span>
+								<span className={styles.pagerLabel}>次の実績</span>
 								<span className={styles.pagerTitle}>{nextWork.title}</span>
 							</Link>
 						)}
