@@ -38,22 +38,20 @@
 }
 
 .organization {
-	padding: 1px 10px;
-	color: var(--color-text-secondary);
-	background: var(--color-surface);
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-full);
+	font-weight: 600;
+	color: var(--color-chestnut);
 }
 
 .title {
-	font-size: clamp(28px, 6vw, 44px);
-	letter-spacing: -0.03em;
+	font-size: clamp(30px, 6vw, 52px);
+	line-height: 1.3;
+	animation: fadeUp 700ms var(--ease) both;
 }
 
 .summary {
-	max-width: 720px;
-	margin-top: 16px;
+	margin-top: 20px;
 	font-size: 16px;
+	animation: fadeUp 700ms var(--ease) 120ms both;
 	color: var(--color-text-secondary);
 	white-space: pre-wrap;
 }
@@ -69,11 +67,17 @@
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-lg);
 	cursor: zoom-in;
+	animation: fadeUp 800ms var(--ease) 200ms both;
 }
 
 .mainImage img {
 	display: block;
 	height: auto;
+	transition: transform var(--duration-slow) var(--ease);
+}
+
+.mainImage:hover img {
+	transform: scale(1.01);
 }
 
 .content {
@@ -91,11 +95,11 @@
 }
 
 .sectionTitle {
-	margin-bottom: 16px;
-	padding-left: 12px;
-	font-size: 18px;
-	border-left: 3px solid var(--color-accent);
+	margin-bottom: 14px;
+	padding-bottom: 10px;
+	font-size: 20px;
 	line-height: 1.4;
+	border-bottom: 1px solid var(--color-border);
 }
 
 .text {
@@ -120,12 +124,11 @@
 .bullets li::before {
 	content: '';
 	position: absolute;
-	top: 0.75em;
+	top: 0.85em;
 	left: 2px;
-	width: 6px;
-	height: 6px;
+	width: 8px;
+	height: 2px;
 	background: var(--color-accent);
-	border-radius: var(--radius-full);
 }
 
 .gallery {
@@ -179,10 +182,7 @@
 .facts {
 	display: flex;
 	flex-direction: column;
-	padding: 4px 24px;
-	background: var(--color-surface);
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-md);
+	border-top: 2px solid var(--color-text);
 }
 
 .facts > div {
@@ -195,15 +195,14 @@
 }
 
 .facts dt {
-	margin-bottom: 4px;
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0.04em;
+	margin-bottom: 2px;
+	font-size: 13px;
+	font-weight: 700;
 	color: var(--color-text-muted);
 }
 
 .facts dd {
-	font-size: 14px;
+	font-size: 15px;
 	white-space: pre-wrap;
 }
 
@@ -216,12 +215,12 @@
 }
 
 .tags li {
-	padding: 2px 10px;
-	font-size: 12px;
-	font-weight: 500;
-	color: var(--color-accent);
-	background: var(--color-accent-soft);
-	border-radius: var(--radius-full);
+	padding: 1px 10px;
+	font-size: 13px;
+	font-weight: 600;
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
 }
 
 .links {
@@ -246,26 +245,22 @@
 .pager {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 12px;
-	margin-top: 72px;
-	padding-top: 32px;
-	border-top: 1px solid var(--color-border);
+	gap: 24px;
+	margin-top: 96px;
+	padding-top: 24px;
+	border-top: 2px solid var(--color-text);
 }
 
 .pagerLink {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
-	padding: 16px;
-	background: var(--color-surface);
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-md);
-	transition: border-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
+	gap: 2px;
+	padding: 8px 0;
 }
 
-.pagerLink:hover {
-	border-color: var(--color-text-muted);
-	box-shadow: var(--shadow-md);
+.pagerLink:hover .pagerTitle {
+	color: var(--color-accent);
+	text-decoration-color: currentColor;
 }
 
 .pagerNext {
@@ -274,15 +269,20 @@
 }
 
 .pagerLabel {
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: 600;
 	color: var(--color-text-muted);
 }
 
 .pagerTitle {
-	font-size: 14px;
-	font-weight: 600;
+	font-size: 17px;
+	font-weight: 700;
 	line-height: 1.5;
+	text-decoration: underline;
+	text-decoration-color: transparent;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 6px;
+	transition: color var(--duration-normal) var(--ease), text-decoration-color var(--duration-normal) var(--ease);
 }
 
 @media (min-width: 640px) {
@@ -313,4 +313,9 @@
 		position: sticky;
 		top: calc(var(--header-height) + 24px);
 	}
+}
+
+@keyframes fadeUp {
+	from { opacity: 0; transform: translateY(12px); }
+	to { opacity: 1; transform: none; }
 }
