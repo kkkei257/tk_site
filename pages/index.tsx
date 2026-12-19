@@ -36,7 +36,7 @@ export default function Home() {
 								<span className={`${styles.nameLine} ${styles.nameRoman}`}><span lang='en'>Takahisa Kase</span></span>
 							</h1>
 							<p className={styles.statement}>
-								自社Webサービスのバックエンドを中心に、要件定義からリリースまでを担当するWebエンジニアです。
+								Webサービスのバックエンドを中心に、要件定義から実装・リリース、SEOまでを担当するWebエンジニアです。
 							</p>
 							<p className={styles.lead}>
 								2021年からHR領域のWeb系企業で、クチコミの検索・シェア機能などの開発に携わってきました。大学院では、SNS上のデマの拡散について研究していました。

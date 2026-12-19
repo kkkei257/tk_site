@@ -12,9 +12,30 @@ const links = [
 	{ href: PAPER_URL, label: '論文', icon: '/images/paper.webp' },
 ]
 
-const profiles = [
+type Profile = {
+	label: string
+	/** 1 行の文章で表示する */
+	value?: string
+	/** 箇条書きで表示する */
+	items?: string[]
+	/** 箇条書きの後に添える一言 */
+	note?: string
+}
+
+const profiles: Profile[] = [
 	{ label: '経験したことのある技術・言語', value: `${SKILLS.join(' / ')} など` },
-	{ label: '趣味', value: 'ブログ / イラスト / ギター / 旅行 など' },
+	{
+		label: 'これまでに対応した内容の一例',
+		items: [
+			'クチコミ要約機能の実装（バックエンド）',
+			'OpenSearchの導入によるログ管理の仕組みの構築（インフラ）',
+			'ステージング環境の構築（インフラ）',
+			'生成AI回答画面の実装（フロント）',
+			'Webサイトの自然検索流入のモニタリング（SEO）',
+		],
+		note: 'など',
+	},
+	{ label: '趣味', value: 'ブログ / イラスト / ギター / 旅行 / オフ会主催 など' },
 	{ label: '好きなこと', value: 'カフェ巡り / 映画館で映画を観る / 気ままに出歩いたり写真を撮ったり' },
 	{ label: '好きな飲み物', value: 'カフェラテ、ホットチョコレート' },
 ]
@@ -43,7 +64,7 @@ export default function About() {
 								加瀬 貴久<span lang='en'>Takahisa Kase</span>
 							</p>
 							<p>2021年4月からHR領域のWeb系企業でWeb開発エンジニアをしています。仕事では主に自社Webサービスのバックエンドの開発に従事しています。</p>
-							<p>大学院ではSNS関連の研究（デマの拡散問題に関するテーマ）をしていました。本サイトは勉強を兼ねてNext.jsで作成しました。</p>
+							<p>大学院ではSNS関連の研究（デマの拡散問題に関するテーマ）をしていました。</p>
 						</div>
 					</div>
 				</section>
@@ -56,7 +77,20 @@ export default function About() {
 						{profiles.map((profile) => (
 							<div key={profile.label} className={styles.profileRow}>
 								<dt>{profile.label}</dt>
-								<dd>{profile.value}</dd>
+								<dd>
+									{profile.items ? (
+										<>
+											<ul className={styles.profileBullets}>
+												{profile.items.map((item) => (
+													<li key={item}>{item}</li>
+												))}
+											</ul>
+											{profile.note && <p className={styles.profileNote}>{profile.note}</p>}
+										</>
+									) : (
+										profile.value
+									)}
+								</dd>
 							</div>
 						))}
 					</dl>
