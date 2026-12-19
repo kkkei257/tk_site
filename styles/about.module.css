@@ -70,6 +70,33 @@
 	color: var(--color-text-muted);
 }
 
+/* 項目の頭に、WORK 詳細の箇条書きと同じ藍色の短い線を付ける */
+.profileBullets {
+	list-style: none;
+}
+
+.profileBullets li {
+	position: relative;
+	padding-left: 18px;
+	/* 「（インフラ）」などが途中で切れないよう、文節の区切りで折り返す */
+	word-break: auto-phrase;
+}
+
+.profileBullets li::before {
+	content: '';
+	position: absolute;
+	top: 0.85em;
+	left: 2px;
+	width: 8px;
+	height: 2px;
+	background: var(--color-accent);
+}
+
+.profileNote {
+	margin-top: 4px;
+	color: var(--color-text-muted);
+}
+
 .links {
 	display: grid;
 	grid-template-columns: 1fr;
