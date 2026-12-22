@@ -1,5 +1,6 @@
 import type { StaticImageData } from 'next/image'
 
+import event20260628 from '../public/event/event20260628.webp'
 import sanfrancisco from '../public/event/sanfrancisco.webp'
 import lasVegas1 from '../public/event/las_vegas_1.webp'
 import event20220807 from '../public/event/event20220807.webp'
@@ -27,6 +28,12 @@ export type EventPhoto = {
 
 export const events: EventPhoto[] = [
 	{
+		image: event20260628,
+		date: '2026/06/28',
+		title: 'イベント後オフ会開催',
+		alt: '2026/06/28 イベント後オフ会開催',
+	},
+	{
 		image: sanfrancisco,
 		date: '2024/08/09 - 2024/08/19',
 		title: 'アメリカ旅行（ラスベガス、サンフランシスコ）',
@@ -53,8 +60,8 @@ export const events: EventPhoto[] = [
 	{
 		image: event20210209,
 		date: '2021/02/09',
-		title: '初心者会',
-		alt: '2021/02/09 初心者会',
+		title: 'ギター初心者会',
+		alt: '2021/02/09 ギター初心者会',
 	},
 	{
 		image: event20200221,
