@@ -1,14 +1,11 @@
-/* 写真の縦横比を活かすため、段組みで高さの違う写真を詰めて並べる */
+/* 新しい順に左から右、上から下へ並べる。写真の縦横比は活かし、行内では上端を揃える */
 .grid {
-	columns: 1;
-	column-gap: 24px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 32px 24px;
+	align-items: start;
 	padding-top: 48px;
 	list-style: none;
-}
-
-.grid > li {
-	break-inside: avoid;
-	margin-bottom: 32px;
 }
 
 .item {
@@ -71,13 +68,13 @@
 
 @media (min-width: 640px) {
 	.grid {
-		columns: 2;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
 @media (min-width: 1024px) {
 	.grid {
-		columns: 3;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		column-gap: 28px;
 		padding-top: 64px;
 	}
