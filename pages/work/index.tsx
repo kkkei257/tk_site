@@ -21,7 +21,7 @@ export default function WorkList() {
 		<>
 			<Seo
 				title='Takahisa Kase -WORK-'
-				description='tkのプロフィール：プログラミングによる制作物を載せたページ。'
+				description='加瀬貴久のプロフィール：プログラミングによる制作物を載せたページ。'
 				path='/work'
 			/>
 			<Layout selected='work'>

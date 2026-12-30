@@ -29,7 +29,7 @@ export default function App({ Component, pageProps }: AppProps) {
 							url: SITE_IMAGE_URL,
 							width: 300,
 							height: 300,
-							alt: 'tkのプロフィールサイトのロゴ画像',
+							alt: '加瀬貴久のプロフィールサイトのロゴ画像',
 							type: 'image/webp',
 						},
 					],

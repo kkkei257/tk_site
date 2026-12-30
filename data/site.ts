@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://tk-profile.netlify.app'
 export const SITE_NAME = 'Takahisa Kase'
-export const SITE_DESCRIPTION = 'tkのプロフィール'
+export const SITE_DESCRIPTION = '加瀬貴久のプロフィール'
 export const SITE_IMAGE_URL = `${SITE_URL}/blog/blog_icon.webp`
 export const TWITTER_ID = '@sw_ts_k'
 export const GA_ID = 'G-GTR2P2G0LD'
