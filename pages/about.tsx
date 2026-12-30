@@ -44,7 +44,7 @@ export default function About() {
 	return (
 		<>
 			<Seo
-				title='Takahisa Kase -ABOUT-'
+				title='Kase Takahisa -ABOUT-'
 				description='加瀬貴久のプロフィール：自己紹介。趣味などを書いています。'
 				path='/about'
 			/>
