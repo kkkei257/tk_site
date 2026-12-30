@@ -23,7 +23,7 @@ export default function Home() {
 	return (
 		<>
 			<Seo
-				title='Takahisa Kase（加瀬貴久）-TOP-'
+				title='Kase Takahisa（加瀬貴久）-TOP-'
 				description='Webエンジニア 加瀬貴久のプロフィールサイト。これまでの開発実績や執筆した記事をまとめています。'
 				path='/'
 			/>

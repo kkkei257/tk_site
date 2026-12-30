@@ -55,7 +55,7 @@ export default function WorkDetail({ slug }: Props) {
 	return (
 		<>
 			<Seo
-				title={`Takahisa Kase -WORK- ${work.title}`}
+				title={`Kase Takahisa -WORK- ${work.title}`}
 				description={hasText(work.summary) ? work.summary : `加瀬貴久のプロフィール：開発実績「${label}」の詳細。`}
 				path={`/work/${work.slug}`}
 			/>
