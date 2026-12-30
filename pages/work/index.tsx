@@ -20,8 +20,8 @@ export default function WorkList() {
 	return (
 		<>
 			<Seo
-				title='tkのプロフィール -WORK-'
-				description='tkのプロフィール：プログラミングによる制作物を載せたページ。'
+				title='Takahisa Kase -WORK-'
+				description='加瀬貴久のプロフィール：プログラミングによる制作物を載せたページ。'
 				path='/work'
 			/>
 			<Layout selected='work'>
