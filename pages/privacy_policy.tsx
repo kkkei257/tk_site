@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
 	return (
 		<>
 			<Seo
-				title='tkのプロフィール -PRIVACY POLICY-'
+				title='Takahisa Kase -PRIVACY POLICY-'
 				description='tkのプロフィール：プライバシーポリシーページ。'
 				path='/privacy_policy'
 			/>

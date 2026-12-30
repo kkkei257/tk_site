@@ -22,7 +22,7 @@ export default function Event() {
 	return (
 		<>
 			<Seo
-				title='tkのプロフィール -EVENT-'
+				title='Takahisa Kase -EVENT-'
 				description='tkのプロフィール：参加したイベントや旅行先の写真をまとめたページ。'
 				path='/event'
 			/>

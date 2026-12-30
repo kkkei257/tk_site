@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://tk-profile.netlify.app'
-export const SITE_NAME = 'tkのプロフィール'
+export const SITE_NAME = 'Takahisa Kase'
 export const SITE_DESCRIPTION = 'tkのプロフィール'
 export const SITE_IMAGE_URL = `${SITE_URL}/blog/blog_icon.webp`
 export const TWITTER_ID = '@sw_ts_k'
